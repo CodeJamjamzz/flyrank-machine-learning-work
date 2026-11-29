@@ -1,0 +1,211 @@
+{
+  "seed": 42,
+  "versions": {
+    "numpy": "2.2.1",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "nbformat": "5.10.4"
+  },
+  "python": "3.13.6",
+  "dataset_sha256": "99a2bdada7d15ce08114fc2ba5e32601e95ccb4e63c328ce35aadfc1e3114d75",
+  "split_sha256": "c8de13bb7bb6dbb3df8e1d0a0be37ca8006d645a4f27d41a51f4d2dfc402b123",
+  "baseline_source_commit": "e45bb85",
+  "baseline_parity_checked": true,
+  "train_rows": 27675,
+  "test_rows": 2325,
+  "features": [
+    "search_volume",
+    "competition",
+    "word_count",
+    "impressions_90d",
+    "clicks_90d",
+    "sessions_90d",
+    "days_with_impressions",
+    "content_age_days",
+    "days_since_last_update",
+    "ctr",
+    "avg_position",
+    "engagement_rate",
+    "scroll_rate",
+    "content_type",
+    "main_intent"
+  ],
+  "validation": [
+    {
+      "fold": 1,
+      "method": "Week 4 baseline",
+      "P@50": 0.32,
+      "base_rate": 0.4630632582322357
+    },
+    {
+      "fold": 1,
+      "method": "Logistic Regression",
+      "P@50": 0.78,
+      "base_rate": 0.4630632582322357
+    },
+    {
+      "fold": 1,
+      "method": "Decision Tree (depth 3)",
+      "P@50": 0.52,
+      "base_rate": 0.4630632582322357
+    },
+    {
+      "fold": 2,
+      "method": "Week 4 baseline",
+      "P@50": 0.46,
+      "base_rate": 0.5895627644569816
+    },
+    {
+      "fold": 2,
+      "method": "Logistic Regression",
+      "P@50": 0.8,
+      "base_rate": 0.5895627644569816
+    },
+    {
+      "fold": 2,
+      "method": "Decision Tree (depth 3)",
+      "P@50": 0.66,
+      "base_rate": 0.5895627644569816
+    },
+    {
+      "fold": 3,
+      "method": "Week 4 baseline",
+      "P@50": 0.3,
+      "base_rate": 0.6117494038586603
+    },
+    {
+      "fold": 3,
+      "method": "Logistic Regression",
+      "P@50": 0.74,
+      "base_rate": 0.6117494038586603
+    },
+    {
+      "fold": 3,
+      "method": "Decision Tree (depth 3)",
+      "P@50": 0.82,
+      "base_rate": 0.6117494038586603
+    }
+  ],
+  "selected_learner": "Logistic Regression",
+  "earns_complexity_in_validation": true,
+  "comparison": {
+    "Week 4 baseline": {
+      "P@10": 0.6,
+      "P@20": 0.55,
+      "P@50": 0.44,
+      "P@100": 0.38,
+      "P@200": 0.405,
+      "average_precision": 0.39208687151357224,
+      "ROC_AUC": 0.5015347933098395,
+      "base_rate": 0.3909677419354839
+    },
+    "Logistic Regression": {
+      "P@10": 0.6,
+      "P@20": 0.65,
+      "P@50": 0.68,
+      "P@100": 0.63,
+      "P@200": 0.63,
+      "average_precision": 0.5669958880027439,
+      "ROC_AUC": 0.7152447589391707,
+      "base_rate": 0.3909677419354839
+    },
+    "Decision Tree (depth 3)": {
+      "P@10": 0.5,
+      "P@20": 0.55,
+      "P@50": 0.56,
+      "P@100": 0.54,
+      "P@200": 0.545,
+      "average_precision": 0.5223792574458508,
+      "ROC_AUC": 0.701486003120086,
+      "base_rate": 0.3909677419354839
+    },
+    "Random review (expected)": {
+      "P@10": 0.3909677419354839,
+      "P@20": 0.3909677419354839,
+      "P@50": 0.3909677419354839,
+      "P@100": 0.3909677419354839,
+      "P@200": 0.3909677419354839,
+      "average_precision": 0.3909677419354839,
+      "ROC_AUC": 0.5,
+      "base_rate": 0.3909677419354839
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "impressions_90d",
+      "AP_drop": 0.13702212104450684,
+      "shuffle_sd": 0.008265899927598675
+    },
+    {
+      "feature": "clicks_90d",
+      "AP_drop": 0.0723868885869797,
+      "shuffle_sd": 0.004637107153514206
+    },
+    {
+      "feature": "avg_position",
+      "AP_drop": 0.03222765581857383,
+      "shuffle_sd": 0.01045692611155169
+    },
+    {
+      "feature": "content_age_days",
+      "AP_drop": 0.0283903269078551,
+      "shuffle_sd": 0.0034638053636280443
+    },
+    {
+      "feature": "search_volume",
+      "AP_drop": 0.022144524782107024,
+      "shuffle_sd": 0.002667823327022377
+    },
+    {
+      "feature": "content_type",
+      "AP_drop": 0.010731309597272065,
+      "shuffle_sd": 0.0026415912202517305
+    },
+    {
+      "feature": "sessions_90d",
+      "AP_drop": 0.008135695376215746,
+      "shuffle_sd": 0.0017253403889552759
+    },
+    {
+      "feature": "ctr",
+      "AP_drop": 0.002662821355776246,
+      "shuffle_sd": 0.0025153638467468355
+    },
+    {
+      "feature": "scroll_rate",
+      "AP_drop": 0.0016095876904544059,
+      "shuffle_sd": 0.0016932574226452726
+    },
+    {
+      "feature": "engagement_rate",
+      "AP_drop": 0.0004703192291417357,
+      "shuffle_sd": 0.0014025733156037027
+    },
+    {
+      "feature": "word_count",
+      "AP_drop": 0.00044674310367276426,
+      "shuffle_sd": 0.002087531621555813
+    },
+    {
+      "feature": "competition",
+      "AP_drop": -0.002503956464008206,
+      "shuffle_sd": 0.0016110775359659637
+    },
+    {
+      "feature": "days_since_last_update",
+      "AP_drop": -0.005963311343190614,
+      "shuffle_sd": 0.0022001520213031137
+    },
+    {
+      "feature": "main_intent",
+      "AP_drop": -0.009145998238377584,
+      "shuffle_sd": 0.003731609455407083
+    },
+    {
+      "feature": "days_with_impressions",
+      "AP_drop": -0.02759005852636289,
+      "shuffle_sd": 0.0021809035230644547
+    }
+  ],
+  "evaluation_scope": "Retrospective development client holdout; Week 4 explored all starter labels."
+}
