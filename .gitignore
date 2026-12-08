@@ -27,6 +27,10 @@ outputs/*.csv
 # your experiments live in work/; datasets never enter git
 work/**/*.csv
 work/outputs/
+!work/outputs/
+work/outputs/*
+!work/outputs/w05_model_metrics.json
+!work/outputs/w07_action_playbook_metrics.json
 
 # --- Python / notebooks ----------------------------------------------------
 __pycache__/

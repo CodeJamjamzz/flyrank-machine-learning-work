@@ -1,0 +1,51 @@
+{
+  "purpose": "research-only human review prioritization",
+  "seed": 42,
+  "dataset_sha256": "99a2bdada7d15ce08114fc2ba5e32601e95ccb4e63c328ce35aadfc1e3114d75",
+  "validation_receipt": {
+    "reduced_grouped_roc_auc": 0.529,
+    "reduced_grouped_precision_at_50": 0.48,
+    "held_out_base_rate": 0.511
+  },
+  "queue": {
+    "rows": 6163,
+    "top_50_observed_decline_rate": 0.48,
+    "action_counts": {
+      "Monitor": 3263,
+      "Test title and description": 1390,
+      "Rewrite or reposition": 815,
+      "Protect and refresh": 695
+    }
+  },
+  "monitoring_baseline": {
+    "row_count": 30000,
+    "review_queue_rows": 6163,
+    "mean_risk_score": 0.517261645691586,
+    "decline_label_base_rate": 0.5109524582184002,
+    "top_50_decline_label_rate": 0.48,
+    "archetype_share": {
+      "Monitor": 0.5294499432094759,
+      "Snippet opportunity": 0.22553950997890637,
+      "Low-visibility rebuild": 0.13224079182216453,
+      "Page-one decay": 0.11276975498945319
+    }
+  },
+  "monitoring_triggers": {
+    "missingness_increase_pp": 5,
+    "row_volume_change_pct": 20,
+    "mean_score_shift": 0.1,
+    "archetype_share_shift_pp": 15,
+    "top_50_reviewer_reject_rate": 0.4,
+    "scheduled_reaudit_months": 6
+  },
+  "limitations": [
+    "cross-sectional snapshot",
+    "no causal refresh estimate",
+    "weak leakage-reduced validation",
+    "human review required"
+  ],
+  "exports": {
+    "queue": "work\\outputs\\w07_ranked_action_queue.csv",
+    "figure": "work\\figures\\w07_decay_by_refresh_recency.png"
+  }
+}
