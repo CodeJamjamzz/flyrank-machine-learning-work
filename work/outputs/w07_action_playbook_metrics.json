@@ -2,32 +2,58 @@
   "purpose": "research-only human review prioritization",
   "seed": 42,
   "dataset_sha256": "99a2bdada7d15ce08114fc2ba5e32601e95ccb4e63c328ce35aadfc1e3114d75",
+  "model": "Logistic Regression",
+  "features": [
+    "search_volume",
+    "competition",
+    "word_count",
+    "content_age_days",
+    "days_since_last_update",
+    "content_type",
+    "main_intent"
+  ],
+  "split_sha256": "8d3f25fd544a742497ca3193adac682210bf267a81b88f64960ba13031729b9e",
   "validation_receipt": {
-    "reduced_grouped_roc_auc": 0.529,
-    "reduced_grouped_precision_at_50": 0.48,
-    "held_out_base_rate": 0.511
+    "roc_auc": 0.6940587067181294,
+    "average_precision": 0.5286728385111998,
+    "precision_at_50": 0.22,
+    "base_rate": 0.3909677419354839
+  },
+  "rule_baseline": {
+    "roc_auc": 0.5015347933098395,
+    "average_precision": 0.39208687151357224,
+    "precision_at_50": 0.44,
+    "base_rate": 0.3909677419354839
+  },
+  "blended_queue_metrics": {
+    "roc_auc": 0.7045583089382383,
+    "average_precision": 0.5255745106502427,
+    "precision_at_50": 0.66,
+    "base_rate": 0.3909677419354839
   },
   "queue": {
-    "rows": 6163,
-    "top_50_observed_decline_rate": 0.48,
+    "rows": 2325,
+    "top_50_observed_decline_rate": 0.66,
     "action_counts": {
-      "Monitor": 3263,
-      "Test title and description": 1390,
-      "Rewrite or reposition": 815,
-      "Protect and refresh": 695
+      "Monitor": 1162,
+      "Test title and description": 473,
+      "Protect and refresh": 421,
+      "Rewrite or reposition": 268,
+      "Refresh and expand": 1
     }
   },
   "monitoring_baseline": {
     "row_count": 30000,
-    "review_queue_rows": 6163,
-    "mean_risk_score": 0.517261645691586,
-    "decline_label_base_rate": 0.5109524582184002,
-    "top_50_decline_label_rate": 0.48,
+    "review_queue_rows": 2325,
+    "mean_risk_score": 0.4879201728767837,
+    "decline_label_base_rate": 0.3909677419354839,
+    "top_50_decline_label_rate": 0.66,
     "archetype_share": {
-      "Monitor": 0.5294499432094759,
-      "Snippet opportunity": 0.22553950997890637,
-      "Low-visibility rebuild": 0.13224079182216453,
-      "Page-one decay": 0.11276975498945319
+      "Monitor": 0.4997849462365591,
+      "Snippet opportunity": 0.20344086021505375,
+      "Page-one decay": 0.1810752688172043,
+      "Low-visibility rebuild": 0.11526881720430107,
+      "High-potential stale": 0.00043010752688172043
     }
   },
   "monitoring_triggers": {
@@ -41,7 +67,7 @@
   "limitations": [
     "cross-sectional snapshot",
     "no causal refresh estimate",
-    "weak leakage-reduced validation",
+    "retrospective development holdout; metadata timing unverified",
     "human review required"
   ],
   "exports": {

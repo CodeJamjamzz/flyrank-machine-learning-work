@@ -30,6 +30,8 @@ work/outputs/
 !work/outputs/
 work/outputs/*
 !work/outputs/w05_model_metrics.json
+!work/outputs/w06_validation_metrics.json
+!work/outputs/capstone_metrics.json
 !work/outputs/w07_action_playbook_metrics.json
 
 # --- Python / notebooks ----------------------------------------------------

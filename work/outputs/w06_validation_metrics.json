@@ -1,0 +1,36 @@
+{
+  "model": "Logistic Regression",
+  "seed": 42,
+  "dataset_sha256": "99a2bdada7d15ce08114fc2ba5e32601e95ccb4e63c328ce35aadfc1e3114d75",
+  "split_sha256": "8d3f25fd544a742497ca3193adac682210bf267a81b88f64960ba13031729b9e",
+  "features": [
+    "search_volume",
+    "competition",
+    "word_count",
+    "content_age_days",
+    "days_since_last_update",
+    "content_type",
+    "main_intent"
+  ],
+  "train_rows": 27675,
+  "test_rows": 2325,
+  "full_grouped": {
+    "roc_auc": 0.7152447589391707,
+    "average_precision": 0.5669958880027439,
+    "precision_at_50": 0.68,
+    "base_rate": 0.3909677419354839
+  },
+  "reduced_grouped": {
+    "roc_auc": 0.6940587067181294,
+    "average_precision": 0.5286728385111998,
+    "precision_at_50": 0.22,
+    "base_rate": 0.3909677419354839
+  },
+  "rule_baseline": {
+    "roc_auc": 0.5015347933098395,
+    "average_precision": 0.39208687151357224,
+    "precision_at_50": 0.44,
+    "base_rate": 0.3909677419354839
+  },
+  "scope": "Retrospective starter development holdout; metadata timing unverified"
+}
