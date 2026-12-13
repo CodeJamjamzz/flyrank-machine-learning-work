@@ -73,9 +73,14 @@ jobs:
               except Exception:
                   continue
               code = [c for c in nb.get("cells", []) if c.get("cell_type") == "code"]
-              src = sum(len("".join(c.get("source", []))) for c in code)
+              # Template hints are comments, not executable notebook work.
+              src = any(
+                  line.strip() and not line.lstrip().startswith("#")
+                  for cell in code
+                  for line in "".join(cell.get("source", [])).splitlines()
+              )
               has_out = any(c.get("outputs") for c in code)
-              if code and src > 200 and not has_out:
+              if src and not has_out:
                   kind = "error" if final else "warning"
                   print(f"::{kind} file={p}::{p} has filled code cells but no outputs - "
                         "did Colab save an unrun copy? Runtime -> Run all, then save again.")
