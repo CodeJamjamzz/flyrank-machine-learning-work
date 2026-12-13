@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A FlyRank capstone comparing a simple click-momentum rule with logistic regression for content review.">
+  <title>Which pages should a content team review before later click decline? | Search Intelligence</title>
+  <link rel="icon" href="images/search-intelligence.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="research.css">
+  <script src="research.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#abstract">Skip to the paper</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="#top"><span class="site-mark" aria-hidden="true"></span>Search Intelligence</a>
+      <a class="action repository-link" href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work"><span aria-hidden="true">&lt;/&gt;</span> Project repository</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">Refresh / Content Opportunity Scoring</p>
+          <h1>Which pages should a content team review before later click decline?</h1>
+          <p class="byline">Jamiel Kyne R. Pinca <span aria-hidden="true">·</span> <time datetime="2026-12-14">December 14, 2026</time></p>
+          <a class="action read-link" href="#abstract">Read the paper</a>
+        </div>
+        <aside class="finding" aria-labelledby="finding-title">
+          <p class="eyebrow">March 2026 warehouse</p>
+          <h2 id="finding-title">Declining pages in the top 50</h2>
+          <p class="finding-question">If a content team can review only 50 pages, which method helps it find more pages that later lose clicks?</p>
+          <p class="finding-context">1,049 pages across 6 held-out clients</p>
+          <div class="bar-row">
+            <div><span>Earlier momentum rule</span><strong>28 <small>/ 50</small></strong></div>
+            <meter min="0" max="50" value="28" aria-label="Earlier momentum rule: 28 of 50"></meter>
+          </div>
+          <div class="bar-row model">
+            <div><span>Logistic regression</span><strong>22 <small>/ 50</small></strong></div>
+            <meter min="0" max="50" value="22" aria-label="Logistic regression: 22 of 50"></meter>
+          </div>
+          <a class="action comparison-link" href="#results">View full results</a>
+        </aside>
+      </div>
+    </div>
+    <div class="wrap paper-layout">
+      <nav class="contents" aria-label="Paper contents">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#abstract" aria-current="location">Abstract</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#recommendations">Recommendations</a></li>
+          <li><a href="#reproducibility">Reproducibility</a></li>
+          <li><a href="#acknowledgments">Acknowledgments</a></li>
+        </ol>
+      </nav>
+      <article class="paper" aria-label="Research paper">
+      <section id="abstract" aria-labelledby="heading-abstract">
+        <h2 id="heading-abstract">Abstract</h2>
+        <p>Can earlier search measurements help a content team choose which pages to review for later click decline? I analyzed 2,888 eligible pages from the March 2026 FlyRank warehouse, using March 1–12 search measurements and March 16–27 click outcomes. I compared logistic regression with a simple rule based on earlier click changes on the same 1,049 pages from six held-out clients. Among the first 50 pages in each ranking, 28 later declined under the rule versus 22 under logistic regression, although logistic regression had higher ROC AUC. The results favor the rule for a 50-page manual review on this March cohort and leave later-month performance and the effect of refreshing content open.</p>
+      </section>
+
+      <section id="introduction" aria-labelledby="heading-introduction">
+        <h2 id="heading-introduction">Introduction and problem statement</h2>
+        <p>A content strategist with time to investigate 50 pages needs a way to choose where to start. This study asks whether pages showing signs of risk in earlier search data can be ranked for review before a later click-decline window. Each scored item is one pseudonymized page for one client.</p>
+        <p>A false positive uses a review slot on a page that did not meet the later decline threshold. A false negative leaves a declining page outside the review queue. The ranking helps reviewers decide where to check tracking, search demand and content quality before deciding whether to act.</p>
+      </section>
+
+      <section id="data" aria-labelledby="heading-data">
+        <h2 id="heading-data">Data</h2>
+        <p>The primary analysis uses the March 2026 partition of <code>fact_content_daily_performance</code> and the tracking-start field in <code>dim_clients</code> from the FlyRank internship warehouse, release v20260703, pinned to revision <code>50cbf7c3909d07be4d1b5906b4d09e882e5acbf2</code>. The March partition contains 9,841,378 daily observations. Of those, 3,611,061 passed the search-availability and validity checks. A total of 64,356 pages had complete usable observations in both windows, and 2,888 pages from 22 clients also passed the earlier traffic thresholds.</p>
+        <h3>When I measured clicks and which pages I included</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Study timeline"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Dates in 2026</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Use earlier search data</th><td>March 1–12</td><td>Use clicks and other search measurements from these days to rank pages.</td></tr>
+        <tr><th scope="row">Allow for reporting delays</th><td>March 13–15</td><td>Leave a three-day gap in case search reports take time to arrive.</td></tr>
+        <tr><th scope="row">Set the review date</th><td>March 16</td><td>Use this as the date when a team would need the ranked list.</td></tr>
+        <tr><th scope="row">Check what happened later</th><td>March 16–27</td><td>Compare these clicks with March 1–12 to see which pages received at least 20% fewer clicks.</td></tr>
+        </tbody></table></div>
+        <p>I included pages with usable search data on all 12 days of each period, at least 20 clicks in the earlier period and at least one appearance in search results during that same period. To check whether the daily data was usable, I looked at whether search data was available, when tracking began and whether the click and search appearance counts were valid. I treated invalid or unavailable search positions as missing.</p>
+        <p>I used coded page and client IDs to match records and keep clients separate between training and testing. The model used search measurements as inputs. I excluded raw search queries, URLs, page text and existing product flags from the analysis and report. <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/notebooks/w03_data_contract.ipynb">Detailed data checks in W03</a></p>
+      </section>
+
+      <section id="methodology" aria-labelledby="heading-methodology">
+        <h2 id="heading-methodology">Methodology</h2>
+        <h3>Baseline</h3>
+        <p>The earlier momentum rule ranks the sharpest click drops first. It compares clicks on March 7–12 with clicks on March 1–6 and divides the difference by the earlier count, with a minimum denominator of one. Lower change means higher review priority. The rule uses the same earlier window and evaluated pages as the model. Random review is a second reference, with an expected Precision@50 equal to the held-out decline rate.</p>
+        <h3>Model and target</h3>
+        <p>A page received a decline label if its March 16–27 clicks were at most 80% of its March 1–12 clicks. Logistic regression used five earlier features: total impressions, total clicks, click-through rate, impression-weighted average position and the click change used by the baseline. The notebook log-transforms impression and click counts and fits median imputation, missingness indicators and scaling on training pages only. Logistic regression uses <code>C=1.0</code> and a maximum of 3,000 iterations.</p>
+        <h3>Validation and leakage checks</h3>
+        <p>A client-grouped split with seed 42 assigned 1,839 pages from 16 clients to training and 1,049 pages from six different clients to evaluation. The notebook checks client separation, excludes later clicks and the decline label from inputs, and applies both rankings to the same evaluation rows. The main metric, Precision@50, measures the share of each ranking’s first 50 pages that later declined. ROC AUC compares declining and non-declining pages across the full ranking, and average precision provides a further check on ranking performance.</p>
+      </section>
+
+      <section id="results" aria-labelledby="heading-results">
+        <h2 id="heading-results">Results versus the baseline</h2>
+        <h3>March warehouse evaluation</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="March warehouse evaluation"><table>
+        <thead><tr><th scope="col">Ranking</th><th scope="col">ROC AUC</th><th scope="col">Average precision</th><th scope="col">Precision@50</th><th scope="col">Declining pages in first 50</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Earlier momentum rule</th><td>0.527</td><td>0.425</td><td>0.560</td><td>28</td></tr>
+        <tr><th scope="row">Logistic regression</th><td>0.571</td><td>0.439</td><td>0.440</td><td>22</td></tr>
+        <tr><th scope="row">Random review expectation</th><td>0.500</td><td>0.387</td><td>0.387</td><td>19.4 on average</td></tr>
+        </tbody></table></div>
+        <p>The rule found six more declining pages than logistic regression at the 50-page budget. Logistic regression had higher ROC AUC and average precision. It also found 49 declines within the first 100 pages, compared with 45 for the rule. These results describe different review budgets within the same March evaluation. <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/outputs/capstone_metrics.json">Warehouse metrics</a></p>
+        <figure>
+          <img src="images/capstone_warehouse_precision.png" alt="Precision by review budget for the warehouse model, rule and random review" width="1280" height="720" loading="lazy" decoding="async">
+          <figcaption>Figure 1. The earlier momentum rule identifies more later-declining pages at the 50-page review budget.</figcaption>
+        </figure>
+        <p>The model selected 28 pages that did not meet the decline threshold and left 384 declining pages outside its first 50. Among standardized inputs, earlier clicks, impressions and click-through rate had the three largest absolute coefficients. These weights describe the fitted model’s use of related measurements. Earlier clicks also define the label’s comparison level, so the relationship can partly reflect how decline was defined.</p>
+        <h3>Supporting starter evaluation</h3>
+        <p>The earlier assignments tested a different outcome, recorded impression decline, on a separate starter dataset. The methods below share a 2,325-page starter holdout with a decline base rate of 0.391.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Research data table"><table>
+        <thead><tr><th scope="col">Starter ranking</th><th scope="col">ROC AUC</th><th scope="col">Precision@50</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">W04 fixed rule</th><td>0.502</td><td>0.440</td></tr>
+        <tr><th scope="row">W05 full logistic regression</th><td>0.715</td><td>0.680</td></tr>
+        <tr><th scope="row">W06 reduced logistic regression</th><td>0.694</td><td>0.220</td></tr>
+        <tr><th scope="row">W07 blended action queue</th><td>0.705</td><td>0.660</td></tr>
+        </tbody></table></div>
+        <p>The full model scored higher than the rule on the starter holdout. Removing overlapping measurements reduced top-50 precision from 0.680 to 0.220. The blended queue combined model risk with visibility and review effort and reached 0.660. The full model and blended queue used measurements overlapping the label window, which limits their interpretation to retrospective comparisons. <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/outputs/w05_model_metrics.json">W05 model metrics</a> · <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/outputs/w06_validation_metrics.json">W06 audit metrics</a> · <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/outputs/w07_action_playbook_metrics.json">W07 playbook metrics</a></p>
+        <figure>
+          <img src="images/capstone_starter_comparison.png" alt="Starter Precision at 50 for the rule, full model, reduced model and blended queue" width="1280" height="720" loading="lazy" decoding="async">
+          <figcaption>Figure 2. The reduced starter model found fewer declines at the top of its list after overlapping features were removed.</figcaption>
+        </figure>
+      </section>
+
+      <section id="limitations" aria-labelledby="heading-limitations">
+        <h2 id="heading-limitations">Limitations and honest framing</h2>
+        <p>This is a retrospective comparison using a March development cohort previously examined in W03. Within each page, features precede the outcome. The training labels from other clients also come from March, so they would have been unavailable at a live March 16 decision. The evaluation measures transfer to held-out clients in that month. Later-month performance remains unknown.</p>
+        <p>The 12-day windows differ in weekday mix, and the three-day reporting buffer is an assumption. Demand, seasonality and measurement changes may contribute to the observed decline. Requiring complete later observations can change which pages appear in the evaluation, and the traffic minimum limits coverage of newer or low-volume pages. The outcome measures observed click decline. Causal refresh effects and Google’s ranking mechanism are outside the study’s scope.</p>
+      </section>
+
+      <section id="recommendations" aria-labelledby="heading-recommendations">
+        <h2 id="heading-recommendations">Ranked recommendations</h2>
+        <p>For a 50-page review under the tested conditions, start with the earlier momentum rule. It found the most later-declining pages at that budget in this holdout. The notebook also produces an experimental queue of 1,049 pages ordered by the model’s risk score, with the following actions based on earlier data.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Research data table"><table>
+        <thead><tr><th scope="col">Earlier signal</th><th scope="col">Suggested manual action</th><th scope="col">Pages in the model queue</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Clicks fell between the two halves of the feature window</th><td>Check traffic and measurement coverage</td><td>541</td></tr>
+        <tr><th scope="row">Clicks stayed level or rose</th><td>Review demand and monitor</td><td>508</td></tr>
+        </tbody></table></div>
+        <p>The queue also flags exposure at or above the training median for review context. An editor should check data coverage, search intent, seasonal changes and content quality, then record whether to accept, modify, defer or reject the suggestion. Review findings should determine whether a refresh, rewrite or metadata test makes sense.</p>
+      </section>
+
+      <section id="reproducibility" aria-labelledby="heading-reproducibility">
+        <h2 id="heading-reproducibility">Reproducibility</h2>
+        <p>Run the <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/notebooks/capstone.ipynb">capstone notebook</a> from the repository root with Python 3.13 and the dependencies in <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/requirements-notebooks.txt">requirements-notebooks.txt</a>. The recorded run used Python 3.13.6, DuckDB 1.5.5, pandas 2.2.3, NumPy 2.2.1 and scikit-learn 1.7.2. For a run without a local cache, request warehouse access and make a Hugging Face Read token available through <code>HF_TOKEN</code> or the Git-ignored <code>.env</code> file. The notebook reuses the W03 preparation logic and reads the pinned March partition. Keep the cache and row-level queue local.</p>
+        <pre><code>python -m venv .venv
+        .venv/Scripts/python.exe -m pip install -r requirements-notebooks.txt
+        .venv/Scripts/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 --ExecutePreprocessor.kernel_name=python3 work/notebooks/capstone.ipynb</code></pre>
+        <p>The capstone uses the saved starter summaries as supporting inputs. To regenerate those, run <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/notebooks/w05_model.ipynb">W05</a>, <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/notebooks/w06_validation_audit.ipynb">W06</a> and <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/notebooks/w07_action_playbook.ipynb">W07</a> in that order. The capstone receipt records the pinned revision, windows, settings, split fingerprint and aggregate results. <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work">Project repository</a> · <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/work/outputs/capstone_metrics.json">Capstone metrics receipt</a></p>
+      </section>
+
+      <section id="acknowledgments" aria-labelledby="heading-acknowledgments">
+        <h2 id="heading-acknowledgments">Acknowledgments and data credit</h2>
+        <p>Built on the <a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer">FlyRank ML Internship dataset</a>. The internship assignments informed the data contract, baseline comparison, leakage audit and human-review process. <a href="https://github.com/CodeJamjamzz/flyrank-machine-learning-work/blob/main/DATA_USE.md">Data use rules</a></p>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Search Intelligence · Research capstone</span>
+      <a class="action" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

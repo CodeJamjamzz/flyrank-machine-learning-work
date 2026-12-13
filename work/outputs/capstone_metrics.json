@@ -1,0 +1,98 @@
+{
+  "dataset": "FlyRank/internship-warehouse",
+  "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+  "data_contract_sha256": "4ef20c0b78e56a3ddf06dd484a9d58f2b8880c258515fbad75325e038abdb516",
+  "source_files": [
+    "fact_content_daily_performance/month=2026-03/data_0.parquet"
+  ],
+  "features": [
+    "total_impressions",
+    "total_clicks",
+    "ctr",
+    "weighted_position",
+    "click_change"
+  ],
+  "seed": 42,
+  "feature_window": [
+    "2026-03-01",
+    "2026-03-12"
+  ],
+  "outcome_window": [
+    "2026-03-16",
+    "2026-03-27"
+  ],
+  "label": "outcome_clicks <= 0.8 * total_clicks",
+  "coverage": {
+    "raw_march_rows": 9841378,
+    "available_daily_rows": 3611061,
+    "pages_with_feature_observations": 146810,
+    "complete_window_pages": 64356,
+    "eligible_pages": 2888,
+    "eligible_clients": 22
+  },
+  "split": [
+    {
+      "split": "train",
+      "pages": 1839,
+      "clients": 16,
+      "decline_rate": 0.511147362697118
+    },
+    {
+      "split": "holdout",
+      "pages": 1049,
+      "clients": 6,
+      "decline_rate": 0.38703527168732127
+    }
+  ],
+  "split_sha256": "1dc1bab82b0e4916be355bbca4aed233d20e706d98361c5afe8a35a43626d2c9",
+  "model": {
+    "name": "LogisticRegression",
+    "C": 1.0,
+    "max_iter": 3000
+  },
+  "metrics": {
+    "Earlier momentum rule": {
+      "P@10": 0.4,
+      "P@20": 0.45,
+      "P@50": 0.56,
+      "P@100": 0.45,
+      "ROC_AUC": 0.5270993419086946,
+      "average_precision": 0.42523799243518956,
+      "base_rate": 0.38703527168732127
+    },
+    "Logistic regression": {
+      "P@10": 0.3,
+      "P@20": 0.25,
+      "P@50": 0.44,
+      "P@100": 0.49,
+      "ROC_AUC": 0.5705168966283355,
+      "average_precision": 0.4386359352053547,
+      "base_rate": 0.38703527168732127
+    },
+    "Random review (expected)": {
+      "P@10": 0.38703527168732127,
+      "P@20": 0.38703527168732127,
+      "P@50": 0.38703527168732127,
+      "P@100": 0.38703527168732127,
+      "ROC_AUC": 0.5,
+      "average_precision": 0.38703527168732127,
+      "base_rate": 0.38703527168732127
+    }
+  },
+  "action_counts": {
+    "Review traffic and measurement coverage": 541,
+    "Review demand and monitor": 508
+  },
+  "versions": {
+    "duckdb": "1.5.5",
+    "pandas": "2.2.3",
+    "numpy": "2.2.1",
+    "scikit-learn": "1.7.2"
+  },
+  "python": "3.13.6",
+  "evaluation_scope": "Reused March development cohort; grouped clients, earlier features and later labels; no future-month claim",
+  "figures": [
+    "work/figures/capstone_warehouse_precision.png",
+    "work/figures/capstone_starter_comparison.png"
+  ]
+}
