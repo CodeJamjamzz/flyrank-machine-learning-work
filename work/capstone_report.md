@@ -43,7 +43,7 @@ A page received a decline label if its March 16–27 clicks were at most 80% of 
 
 ### Validation and leakage checks
 
-A client-grouped split with seed 42 assigned 1,839 pages from 16 clients to training and 1,049 pages from six different clients to evaluation. The notebook checks client separation, excludes later clicks and the decline label from inputs, and applies both rankings to the same evaluation rows. The main metric, Precision@50, measures the share of each ranking’s first 50 pages that later declined. ROC AUC compares declining and non-declining pages across the full ranking, and average precision provides a further check on ranking performance.
+A client-grouped split with seed 42 assigned 1,839 pages from 16 clients to training and 1,049 pages from six different clients to evaluation. The notebook checks client separation, excludes later clicks and the decline label from inputs, and applies both rankings to the same evaluation rows. The notebook sorts pages by coded client ID and page ID before splitting and uses that order to break ranking ties. The main metric, Precision@50, measures the share of each ranking’s first 50 pages that later declined. ROC AUC compares declining and non-declining pages across the full ranking, and average precision provides a further check on ranking performance.
 
 ## 4. Results versus the baseline
 
@@ -99,7 +99,7 @@ The queue also flags exposure at or above the training median for review context
 
 ## 7. Reproducibility
 
-Run the [capstone notebook](notebooks/capstone.ipynb) from the repository root with Python 3.13 and the dependencies in [requirements-notebooks.txt](../requirements-notebooks.txt). The recorded run used Python 3.13.6, DuckDB 1.5.5, pandas 2.2.3, NumPy 2.2.1 and scikit-learn 1.7.2. For a run without a local cache, request warehouse access and make a Hugging Face Read token available through `HF_TOKEN` or the Git-ignored `.env` file. The notebook reuses the W03 preparation logic and reads the pinned March partition. Keep the cache and row-level queue local.
+Run the [capstone notebook](notebooks/capstone.ipynb) from the repository root with Python 3.13 and the dependencies in [requirements-notebooks.txt](../requirements-notebooks.txt). The recorded run used Python 3.13.6, DuckDB 1.5.5, pandas 3.0.6, NumPy 2.5.3 and scikit-learn 1.9.1. For a run without a local cache, request warehouse access and make a Hugging Face Read token available through `HF_TOKEN` or the Git-ignored `.env` file. The notebook reuses the W03 preparation logic and reads the pinned March partition. Keep the cache and row-level queue local.
 
 ```powershell
 python -m venv .venv
