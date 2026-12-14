@@ -44,7 +44,7 @@
       "decline_rate": 0.38703527168732127
     }
   ],
-  "split_sha256": "1dc1bab82b0e4916be355bbca4aed233d20e706d98361c5afe8a35a43626d2c9",
+  "split_sha256": "49e93a3a50f77e82d82d829ba541efce94a564239ab10097edf097d42abab105",
   "model": {
     "name": "LogisticRegression",
     "C": 1.0,
@@ -85,9 +85,9 @@
   },
   "versions": {
     "duckdb": "1.5.5",
-    "pandas": "2.2.3",
-    "numpy": "2.2.1",
-    "scikit-learn": "1.7.2"
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1"
   },
   "python": "3.13.6",
   "evaluation_scope": "Reused March development cohort; grouped clients, earlier features and later labels; no future-month claim",
